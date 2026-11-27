@@ -1,0 +1,15 @@
+[Unit]
+Description=Linux Server Health Telegram Monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/linux-server-health-bot
+ExecStart=/opt/linux-server-health-bot/venv/bin/python /opt/linux-server-health-bot/monitor.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
